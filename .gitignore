@@ -5,3 +5,4 @@ site/out/
 .env*.local
 .DS_Store
 .remember/
+.omx/

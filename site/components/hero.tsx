@@ -77,7 +77,7 @@ export function Hero() {
         >
           <motion.div
             animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+            transition={{ repeat: Infinity, duration: 30, ease: "easeInOut" }}
             className="h-8 w-px bg-gradient-to-b from-text-muted to-transparent"
           />
         </motion.div>

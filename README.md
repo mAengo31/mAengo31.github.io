@@ -1,60 +1,30 @@
-# mingeon.kim
+# maengo31.github.io
 
-Personal website for Mingeon Kim — founder, research engineer, builder.
+Personal site of Edward (Mingeon) Kim. Live at [maengo31.github.io](https://maengo31.github.io).
 
-Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. Dark-mode-first. Static export deployed to GitHub Pages.
+The hero is a particle field: hover to push, hold to pull, let go to burst, or type a word to reshape it. ⌘K opens a command menu.
 
-## Live
-
-[https://maengo31.github.io](https://maengo31.github.io)
-
-## Project Structure
+## Layout
 
 ```
-site/                   # Next.js source code
-  app/                  # App Router pages and layout
-  components/           # React components (Nav, Hero, About, etc.)
-  lib/data.ts           # All editable content — projects, timeline, writings, principles
-  public/               # Static assets
-  deploy.sh             # Build + copy to repo root
-
-index.html              # Built output (served by GitHub Pages)
-_next/                  # Built static assets
+site/                 Next.js source (static export)
+  app/                layout, page, styles
+  components/         hero (particle field), work grid, command menu, clock
+  lib/data.ts         all content: links, projects, timeline
+  deploy.sh           build and copy the export to the repo root
+index.html, _next/    built output served by GitHub Pages
 ```
 
-## Development
+## Develop
 
 ```bash
-cd site
-npm install
-npm run dev
+cd site && npm install && npm run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Editing Content
-
-All site content lives in `site/lib/data.ts`:
-
-- **Projects** — add/edit entries in the `projects` array
-- **Principles** — edit the `principles` array
-- **Timeline** — edit the `timeline` array
-- **Writing** — add essay entries to the `writings` array
-- **Contact info** — edit `siteConfig` at the top
 
 ## Deploy
 
 ```bash
-cd site
-bash deploy.sh
-cd ..
-git add -A && git commit -m "deploy" && git push
+cd site && bash deploy.sh && cd .. && git add -A && git commit -m "deploy" && git push
 ```
 
-## Tech
-
-- Next.js 15 (App Router, static export)
-- TypeScript
-- Tailwind CSS v4
-- Framer Motion
-- Geist font family
+Next.js 15, TypeScript, Tailwind CSS 4. Fonts: Geist, Geist Mono, Instrument Serif.

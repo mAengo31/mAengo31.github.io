@@ -8,6 +8,7 @@ echo "Building..."
 npm run build
 
 echo "Copying to repo root..."
+rm -rf ../_next
 cp -r out/* ../
 touch ../.nojekyll
 

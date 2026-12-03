@@ -295,14 +295,14 @@ export function Hero() {
       <div className="wrap absolute inset-x-0 bottom-0 flex flex-col gap-8 pb-10 md:flex-row md:items-end md:justify-between md:pb-14">
         <div className="enter pointer-events-none select-none">
           <p className="font-serif text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
-            Physics at SNU.
+            Founding engineer at Causality.
             <br />
-            Building AI systems.
+            Founder of Proreus.
             <br />
-            <em className="text-sun">Still making the odd game.</em>
+            <em className="text-sun">Physics at SNU. Seoul ⇄ San Francisco.</em>
           </p>
           <p className="mt-5 font-mono text-xs text-mute">
-            Seoul · <Clock /> KST
+            Seoul <Clock /> · San Francisco <Clock tz="America/Los_Angeles" />
           </p>
         </div>
         <div className="enter enter-late w-full md:w-80">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { projects, site } from "@/lib/data";
+import { now, projects, site } from "@/lib/data";
 import { burstField, morphField } from "./hero";
 
 type Command = { label: string; kind: string; run: () => void };
@@ -13,14 +13,19 @@ const go = (id: string) => () =>
 const open = (href: string) => () => window.open(href, "_blank", "noopener");
 
 const commands: Command[] = [
+  { label: "Now", kind: "Go to", run: go("now") },
   { label: "About", kind: "Go to", run: go("about") },
   { label: "Work", kind: "Go to", run: go("work") },
-  { label: "Timeline", kind: "Go to", run: go("timeline") },
+  { label: "Record: judging, talks, awards", kind: "Go to", run: go("record") },
   { label: "Contact", kind: "Go to", run: go("contact") },
   { label: "Copy email address", kind: "Action", run: () => navigator.clipboard.writeText(site.email) },
   { label: "Burst the particle field", kind: "Play", run: () => (go("top")(), burstField()) },
   ...site.links.map((l) => ({ label: l.label, kind: "Open", run: open(l.href) })),
-  ...projects.map((p) => ({ label: p.name, kind: "Project", run: open(p.repo) })),
+  ...now.map((r) => ({ label: r.org, kind: r.role, run: open(r.href) })),
+  ...projects.flatMap((p) => {
+    const href = p.repo ?? p.live;
+    return href ? [{ label: p.name, kind: "Project", run: open(href) }] : [];
+  }),
 ];
 
 export function Palette() {

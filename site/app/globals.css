@@ -132,6 +132,19 @@ section[id] {
   .card:hover .arrow {
     transform: translate(3px, -3px);
   }
+  .rec {
+    transition: background 0.2s;
+  }
+  a.rec:hover h3 {
+    color: var(--color-sun);
+  }
+  a.rec .arrow {
+    transition: transform 0.25s ease, color 0.2s;
+  }
+  a.rec:hover .arrow {
+    transform: translate(3px, -3px);
+    color: var(--color-sun);
+  }
   .photo img {
     transition: transform 0.6s ease;
   }
